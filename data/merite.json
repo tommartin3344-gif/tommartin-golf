@@ -1,24 +1,24 @@
 {
   "source": "https://pages.ffgolf.org/merite/amateurs/messieurs",
-  "updatedAt": "2026-11-26T03:30:00.000Z",
+  "updatedAt": "2026-12-10T23:44:28.552Z",
   "current": {
-    "editionId": "202611",
-    "editionTitle": "Amateur Messieurs Novembre 2026",
-    "periode": "01/11/2025 - 31/10/2026",
-    "prochaineParution": "03/12/2026",
-    "rank": 329,
-    "rankPrecedent": 333,
+    "editionId": "202612",
+    "editionTitle": "Amateur Messieurs Décembre 2026",
+    "periode": "01/12/2025 - 30/11/2026",
+    "prochaineParution": "04/02/2027",
+    "rank": 324,
+    "rankPrecedent": 329,
     "rankAnneePrecedente": 951,
     "meilleurePlace": 328,
-    "nbClasses": 1119,
+    "nbClasses": 1118,
     "index": -3.2,
     "victoires": 0,
     "moySss": 4.22,
-    "moySss6": 2.3,
+    "moySss6": 2,
     "tournois": 15,
     "tournoisMarques": 11,
     "total": 5.54,
-    "golf": "GOLF DE LA PREE - LA ROCHELLE"
+    "golf": "LA PREE LA ROCHELLE"
   },
   "history": [
     {
@@ -75,6 +75,11 @@
       "id": "202611",
       "rank": 329,
       "nb": 1119
+    },
+    {
+      "id": "202612",
+      "rank": 324,
+      "nb": 1118
     }
   ],
   "results": [
@@ -87,7 +92,7 @@
         72,
         69
       ],
-      "points": 16.0,
+      "points": 16,
       "vsSss": -3.2
     },
     {
@@ -99,7 +104,7 @@
         72,
         75
       ],
-      "points": 8.0,
+      "points": 8,
       "vsSss": 2.4
     },
     {
@@ -123,7 +128,7 @@
         75,
         78
       ],
-      "points": 5.0,
+      "points": 5,
       "vsSss": 3.5
     },
     {
@@ -135,8 +140,8 @@
         72,
         71
       ],
-      "points": 10.0,
-      "vsSss": -2.0
+      "points": 10,
+      "vsSss": -2
     },
     {
       "date": "18/07/2026",
@@ -147,7 +152,7 @@
         68,
         72
       ],
-      "points": 16.0,
+      "points": 16,
       "vsSss": 1.8
     },
     {
@@ -171,7 +176,7 @@
         72,
         72
       ],
-      "points": 8.0,
+      "points": 8,
       "vsSss": -1.2,
       "golf": "moliets"
     },
@@ -221,7 +226,7 @@
         78,
         80
       ],
-      "points": 3.0,
+      "points": 3,
       "vsSss": 6.9
     },
     {
@@ -233,7 +238,7 @@
         85,
         83
       ],
-      "points": 3.0,
+      "points": 3,
       "vsSss": 9.5
     },
     {
