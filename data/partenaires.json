@@ -1,10 +1,22 @@
 {
-  "aide": "Ajouter un partenaire : { \"nom\": \"Entreprise\", \"logo\": \"assets/img/partenaires/entreprise.svg\", \"url\": \"https://...\" }. La rubrique « Les entreprises qui m'accompagnent » s'affiche dès qu'il y a au moins un partenaire.",
+  "aide": "Ajouter un partenaire : { \"nom\": \"Entreprise\", \"logo\": \"assets/img/partenaires/entreprise.svg\", \"url\": \"https://...\", \"legende\": \"texte court sous le logo, facultatif\" }. La rubrique « Les entreprises qui m'accompagnent » s'affiche dès qu'il y a au moins un partenaire.",
   "partenaires": [
     {
       "nom": "SICC — Sécurité incendie",
       "logo": "assets/img/partenaires/sicc.png",
       "url": "https://www.sicc.fr"
+    },
+    {
+      "nom": "Sure Hotel by Best Western Biarritz Aéroport",
+      "logo": "assets/img/partenaires/sure-hotel-biarritz.webp",
+      "url": "https://surehotel-biarritz.com/",
+      "legende": "Sure Hotel Biarritz Aéroport"
+    },
+    {
+      "nom": "ibis budget Cognac",
+      "logo": "assets/img/partenaires/ibis-budget.webp",
+      "url": "https://all.accor.com/hotel/B428/index.fr.shtml",
+      "legende": "ibis budget Cognac"
     }
   ]
 }

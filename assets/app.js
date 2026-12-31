@@ -264,7 +264,10 @@
       items.forEach((p) => {
         const li = document.createElement("li");
         const inner = p.logo ? Object.assign(document.createElement("img"), { src: p.logo, alt: p.nom }) : Object.assign(document.createElement("strong"), { textContent: p.nom });
-        if (p.url) { const a = Object.assign(document.createElement("a"), { href: p.url, rel: "noopener", target: "_blank" }); a.append(inner); li.append(a); } else li.append(inner);
+        const bloc = p.url ? Object.assign(document.createElement("a"), { href: p.url, rel: "noopener", target: "_blank" }) : document.createElement("div");
+        bloc.append(inner);
+        if (p.logo && p.legende) { inner.alt = ""; bloc.append(Object.assign(document.createElement("span"), { textContent: p.legende })); }
+        li.append(bloc);
         ul.append(li);
       });
       $("#partners").hidden = false;
