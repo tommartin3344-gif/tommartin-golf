@@ -168,7 +168,7 @@ p{margin:0 0 1em}
 .team{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
 .team li{border-top:2px solid var(--nuit);padding-top:1rem}
 .team img{display:block;width:100%;max-width:240px;aspect-ratio:4/5;object-fit:cover;border-radius:14px;margin-bottom:.9rem;background:var(--brume)}
-.team img.logo{object-fit:contain;padding:1.5rem;background:var(--blanc);border:1px solid var(--trait)}
+.team img.logo{object-fit:contain;padding:3rem;background:var(--blanc);border:1px solid var(--trait)}
 .team strong{display:block;font-family:var(--f-titre);font-size:var(--t-1)}
 .team span{color:var(--texte-2)}
 @media (max-width:760px){.team{grid-template-columns:1fr}}
