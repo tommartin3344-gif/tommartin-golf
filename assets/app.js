@@ -32,31 +32,15 @@
     .then(renderMerite)
     .catch(() => {});
 
-  // Alerte e-mail : chaque demande enregistrée est aussi envoyée à Tom par FormSubmit (gratuit, sans compte).
-  // Le premier envoi déclenche un e-mail d'activation à confirmer une seule fois.
+  // Alerte e-mail : chaque demande est aussi envoyée à Tom par un Worker Cloudflare (code : cloudflare/alerte-formulaire.js).
   function envoyerAlerte(p) {
-    const mail = cfg.CONTACT_EMAIL || "tommartin.golf@gmail.com";
-    const corps = {
-      _subject: `Nouvelle demande sur ton site : ${p.nom}${p.entreprise ? " (" + p.entreprise + ")" : ""}`,
-      _template: "box",
-      _captcha: "false",
-      _replyto: p.email,
-      "Objet": p.formule || "Non précisé",
-      "Nom": p.nom,
-      "Entreprise": p.entreprise || "-",
-      "E-mail": p.email,
-      "Téléphone": p.telephone || "-",
-      "Message": p.message || "-",
-      "Suivi": "Réponds directement à cet e-mail pour écrire à la personne. La demande est aussi dans Supabase > Table Editor > demandes_partenariat."
-    };
-    return fetch(`https://formsubmit.co/ajax/${mail}`, {
+    return fetch(cfg.ALERTE_URL, {
       method: "POST",
-      referrerPolicy: "origin",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(corps)
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(p)
     })
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => !!d && String(d.success) === "true")
+      .then((d) => !!d && d.success === true)
       .catch(() => false);
   }
 
