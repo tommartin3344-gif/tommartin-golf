@@ -1,10 +1,11 @@
 name: Garder Supabase éveillé
 
-# Un projet Supabase gratuit se met en pause après une semaine sans activité.
-# Ce passage, le lundi et le jeudi, appelle une petite fonction pour l'éviter.
+# Supabase met en pause un projet gratuit qui reçoit trop peu de requêtes sur 7 jours.
+# Sa documentation demande quelques requêtes par jour : deux passages par semaine n'ont
+# pas suffi (pause du 4 décembre 2026). Trois passages par jour, cinq appels à chaque fois.
 on:
   schedule:
-    - cron: "17 6 * * 1,4"
+    - cron: "23 5,12,19 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -13,10 +14,16 @@ permissions:
 jobs:
   ping:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: Appeler Supabase
         run: |
           URL=$(grep -o 'https://[a-z0-9]*\.supabase\.co' assets/config.js | head -1)
           KEY=$(grep -o 'eyJ[A-Za-z0-9._-]*' assets/config.js | head -1)
-          curl -sf -X POST "$URL/rest/v1/rpc/ping" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" -d '{}'
+          for i in 1 2 3 4 5; do
+            curl -sSf --retry 3 --retry-delay 20 --retry-all-errors -X POST "$URL/rest/v1/rpc/ping" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" -d '{}' \
+              || { echo "::error::La base du formulaire ne répond pas. Elle est peut-être en pause : la relancer depuis le tableau de bord Supabase."; exit 1; }
+            echo " appel $i réussi"
+            sleep 5
+          done
