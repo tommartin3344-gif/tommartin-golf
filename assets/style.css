@@ -62,7 +62,7 @@ p{margin:0 0 1em}
 
 /* Hero */
 .hero{max-width:var(--page);margin:0 auto;padding:clamp(1.5rem,5vw,4rem) var(--gout) 2rem;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
-.hero-who{font-family:var(--f-titre);font-weight:500;color:var(--texte-2);margin-bottom:1.25rem}
+.hero-who{font-family:var(--f-titre);font-size:1rem;font-weight:500;font-stretch:100%;line-height:1.4;letter-spacing:normal;color:var(--texte-2);margin-bottom:1.25rem}
 .hero h1{font-weight:900;font-stretch:125%;line-height:.9;margin:0 0 1rem;display:flex;flex-direction:column}
 .h-to{font-size:clamp(4.5rem,11vw,8.5rem);color:var(--nuit)}
 .hero-lede{font-size:var(--t-1);max-width:34ch;color:var(--texte)}
@@ -132,8 +132,26 @@ p{margin:0 0 1em}
 .scorecard td.comp a:hover{text-decoration:underline}
 .scorecard .date{color:var(--texte-2);white-space:nowrap}
 .place{display:inline-flex;align-items:center;justify-content:center;min-width:2.4em;height:2.4em;padding:0 .35em;font-weight:800}
-.place.top{border:2.5px solid var(--orange);border-radius:999px;color:var(--nuit)}
+.place.top{justify-content:center;gap:0;border:2.5px solid var(--orange);border-radius:999px;color:var(--nuit)}
 .place.podium{background:var(--orange);border-color:var(--orange)}
+/* Sur téléphone : une fiche par tournoi, scores et place toujours visibles */
+@media (max-width:640px){
+  .scorecard{display:block;min-width:0}
+  .scorecard thead{display:none}
+  .scorecard tbody{display:block}
+  .scorecard tbody tr{display:grid;grid-template-columns:repeat(3,auto) 1fr;column-gap:.5rem;row-gap:.5rem;align-items:center;padding:.9rem 1rem;border-top:1px solid var(--trait)}
+  .scorecard tbody tr:first-child{border-top:0}
+  .scorecard tbody tr:nth-child(even){background:var(--brume)}
+  .scorecard td,.scorecard tbody tr:nth-child(even) td{display:block;padding:0;border:0;background:none}
+  .scorecard td.date,.scorecard td.comp,.scorecard td[colspan]{grid-column:1/-1}
+  .scorecard td.tour{font-weight:700;border:1px solid var(--trait);border-radius:8px;background:var(--blanc)!important;padding:.35rem .6rem!important}
+  .scorecard td.tour::before{content:attr(data-t) " ";font-weight:500;font-size:.8rem;color:var(--texte-2)}
+  .scorecard td.tour:empty{display:none!important}
+  .scorecard td.rang{grid-column:4;justify-self:end}
+  .scorecard.court tbody tr:nth-child(n+6){display:none}
+}
+.voir-plus{margin-top:1rem;background:transparent}
+@media (min-width:641px){.voir-plus{display:none}}
 .sss.neg{color:var(--gazon);font-weight:800}
 .source{font-size:.9rem;color:var(--texte-2);margin-top:.9rem}
 
@@ -213,9 +231,13 @@ p{margin:0 0 1em}
 .bilan strong{display:block;font-family:var(--f-titre);font-size:var(--t-4);font-weight:800;font-stretch:112%;line-height:1;color:var(--nuit)}
 .bilan span{display:block;margin-top:.6rem;color:var(--texte-2);max-width:28ch}
 @media (max-width:760px){.bilan{grid-template-columns:1fr}}
-.next{margin-top:clamp(2rem,5vw,3rem)}
-.next h3{color:var(--nuit)}
-.next p{color:var(--texte-2);max-width:60ch;margin:.4rem 0 0}
+
+/* Saison 2027 */
+.section-lede:empty{display:none}
+.objectif{margin:1.75rem 0 2.5rem;border-top:3px solid var(--nuit);padding-top:1rem}
+.objectif strong{display:block;font-family:var(--f-titre);font-size:var(--t-5);font-weight:800;font-stretch:112%;line-height:1;color:var(--nuit)}
+.objectif span{display:block;margin-top:.6rem;color:var(--texte-2)}
+@media (max-width:560px){.calendar li{gap:.2rem}}
 .trajectory figcaption a{color:inherit;text-decoration-color:var(--orange,#f07a22)}
 
 /* Photo en haut de page, courbe dans les résultats */

@@ -49,12 +49,15 @@
       "Message": p.message || "-",
       "Suivi": "Réponds directement à cet e-mail pour écrire à la personne. La demande est aussi dans Supabase > Table Editor > demandes_partenariat."
     };
-    fetch(`https://formsubmit.co/ajax/${mail}`, {
+    return fetch(`https://formsubmit.co/ajax/${mail}`, {
       method: "POST",
       referrerPolicy: "origin",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(corps)
-    }).catch(() => {});
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => !!d && String(d.success) === "true")
+      .catch(() => false);
   }
 
   function renderMerite(d) {
@@ -207,6 +210,14 @@
     const toTime = (s) => { const [dd, mm, yy] = s.split("/"); return new Date(+yy, +mm - 1, +dd).getTime(); };
     const rows = results.slice().sort((a, b) => toTime(b.date) - toTime(a.date));
     tb.textContent = "";
+    // Sur téléphone, les 5 derniers tournois d'abord (voir .court dans style.css)
+    const plus = $("#voir-plus");
+    $("#scorecard").classList.toggle("court", rows.length > 5);
+    if (plus) {
+      plus.hidden = rows.length <= 5;
+      plus.textContent = `Voir les ${rows.length} tournois`;
+      plus.onclick = () => { $("#scorecard").classList.remove("court"); plus.hidden = true; };
+    }
     rows.forEach((r) => {
       const tr = document.createElement("tr");
       const n = parseInt(r.place, 10);
@@ -228,11 +239,36 @@
       wrap.append(txt);
       comp.append(wrap);
       tr.append(comp);
-      [0, 1, 2].forEach((i) => tr.append(td(t[i] ?? "", "num")));
-      tr.append(td(Number.isNaN(n) ? esc(r.place) : `<span class="${cls}" title="${esc(r.place)}">${n}${ex ? "<small>&nbsp;ex</small>" : ""}</span>`, "num"));
+      [0, 1, 2].forEach((i) => { const c = td(t[i] ?? "", "num tour"); c.dataset.t = `T${i + 1}`; tr.append(c); });
+      tr.append(td(Number.isNaN(n) ? esc(r.place) : `<span class="${cls}" title="${esc(r.place)}">${n}${ex ? "<small>&nbsp;ex</small>" : ""}</span>`, "num rang"));
+      // Le tableau s'affiche en fiches sur téléphone : les rôles gardent sa structure pour les lecteurs d'écran
+      tr.setAttribute("role", "row");
+      [...tr.children].forEach((c) => c.setAttribute("role", "cell"));
       tb.append(tr);
     });
   }
+
+  // ---------- Saison 2027 ----------
+  fetch("data/saison-2027.json", { cache: "no-cache" })
+    .then((r) => r.json())
+    .then((s) => {
+      const ul = $("#saison-list");
+      if (!ul) return;
+      $("#saison-intro").textContent = s.intro || "";
+      const span = (cls, text) => Object.assign(document.createElement("span"), { className: cls, textContent: text || "" });
+      const items = (s.items || []).filter((i) => i.nom);
+      items.forEach((i) => {
+        const li = document.createElement("li");
+        li.append(span("when", i.date), span("what", i.nom), span("kind", i.niveau));
+        ul.append(li);
+      });
+      if (!items.length) {
+        const li = document.createElement("li");
+        li.append(span("empty", s.vide));
+        ul.append(li);
+      }
+    })
+    .catch(() => {});
 
   // ---------- Partenaires ----------
   fetch("data/partenaires.json", { cache: "no-cache" })
@@ -252,6 +288,20 @@
     .catch(() => {});
 
   // ---------- Formulaire de contact ----------
+  async function enregistrer(payload) {
+    if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) return false;
+    try {
+      const res = await fetch(`${cfg.SUPABASE_URL}/rest/v1/demandes_partenariat`, {
+        method: "POST",
+        headers: { apikey: cfg.SUPABASE_ANON_KEY, Authorization: `Bearer ${cfg.SUPABASE_ANON_KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify(payload)
+      });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  }
+
   const form = $("#form");
   if (form) {
     const status = $("#form-status");
@@ -285,14 +335,10 @@
       btn.disabled = true;
       say("Envoi en cours…");
       try {
-        if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) throw new Error("config");
-        const res = await fetch(`${cfg.SUPABASE_URL}/rest/v1/demandes_partenariat`, {
-          method: "POST",
-          headers: { apikey: cfg.SUPABASE_ANON_KEY, Authorization: `Bearer ${cfg.SUPABASE_ANON_KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error(String(res.status));
-        envoyerAlerte(payload);
+        // L'alerte e-mail part même si la base est en pause : le message passe dès que l'un des deux aboutit.
+        const alerte = envoyerAlerte(payload);
+        const enregistre = await enregistrer(payload);
+        if (!enregistre && !(await alerte)) throw new Error("envoi");
         form.reset();
         say("Message envoyé. Je vous réponds sous 48 heures.", "ok");
       } catch (err) {

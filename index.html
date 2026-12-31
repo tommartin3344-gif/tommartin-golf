@@ -3,14 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tom Martin — Golfeur amateur et ingénieur travaux</title>
-  <meta name="description" content="Tom Martin, golfeur amateur et ingénieur travaux, Golf de La Prée La Rochelle. Classement au Mérite National Amateur, résultats, bilan 2026 et contact.">
+  <title>Tom Martin, golfeur amateur à La Prée La Rochelle</title>
+  <meta name="description" content="Tom Martin, golfeur amateur et ingénieur travaux, Golf de La Prée La Rochelle. Classement au Mérite National Amateur, résultats, bilan 2026, saison 2027 et contact.">
   <link rel="canonical" href="https://tommartin-golf.pages.dev/">
-  <meta property="og:title" content="Tom Martin — Golfeur amateur et ingénieur travaux">
-  <meta property="og:description" content="329e au Mérite National Amateur, index −3,2. Résultats, parcours et bilan 2026.">
+  <meta property="og:title" content="Tom Martin, golfeur amateur à La Prée La Rochelle">
+  <meta property="og:description" content="De la 951e à la 324e place au Mérite National Amateur en 2026. Résultats, parcours et saison 2027.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tommartin-golf.pages.dev/">
   <meta property="og:image" content="https://tommartin-golf.pages.dev/assets/img/og.jpg">
+  <meta property="og:locale" content="fr_FR">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Tom Martin",
+      "description": "Golfeur amateur et ingénieur travaux, Golf de La Prée La Rochelle",
+      "url": "https://tommartin-golf.pages.dev/",
+      "image": "https://tommartin-golf.pages.dev/assets/img/portrait.jpg",
+      "sameAs": ["https://www.instagram.com/_tm04._/"]
+    }
+  }
+  </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
@@ -24,6 +39,7 @@
       <a href="#parcours">Parcours</a>
       <a href="#resultats">Résultats</a>
       <a href="#bilan">Bilan 2026</a>
+      <a href="#saison-2027">Saison 2027</a>
       <a class="nav-cta" href="#contact">Me contacter</a>
     </nav>
   </header>
@@ -33,9 +49,9 @@
     <!-- HERO : la trajectoire -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-text">
-        <p class="hero-who">Golfeur amateur et ingénieur travaux</p>
         <h1 id="hero-title">
-          <span class="h-to" data-merite="rank">329e</span>
+          <span class="hero-who">Tom Martin, golfeur amateur et ingénieur travaux</span>
+          <span class="h-to" data-merite="rank">324e</span>
         </h1>
         <p class="hero-lede">
           actuellement au Mérite National Amateur,
@@ -54,7 +70,7 @@
     <!-- FAITS -->
     <section class="facts" aria-label="En bref">
       <dl>
-        <div><dt>Mérite National Amateur</dt><dd data-merite="rank">329e</dd></div>
+        <div><dt>Mérite National Amateur</dt><dd data-merite="rank">324e</dd></div>
         <div><dt>Index</dt><dd data-merite="index">−3,2</dd></div>
         <div><dt>Tournois sur 12 mois</dt><dd data-merite="tournois">15</dd></div>
         <div><dt>Équipe 2027 : La Prée La Rochelle</dt><dd>2e division</dd></div>
@@ -105,7 +121,7 @@
       <h2 id="resultats-title">Mes résultats</h2>
       <div class="year-tabs" id="year-tabs" role="tablist" aria-label="Choisir une saison"></div>
       <div class="scorecard-wrap">
-        <table class="scorecard" id="scorecard">
+        <table class="scorecard" id="scorecard" role="table">
           <caption class="sr-only" id="scorecard-cap">Résultats en compétition</caption>
           <thead>
             <tr>
@@ -120,6 +136,7 @@
           <tbody><tr><td colspan="6">Chargement des résultats…</td></tr></tbody>
         </table>
       </div>
+      <button class="btn btn-ghost voir-plus" id="voir-plus" type="button" hidden>Voir toute la saison</button>
       <p class="source">
         Source : <a href="https://pages.ffgolf.org/merite/amateurs/messieurs" rel="noopener" target="_blank">Mérite National Amateur, ffgolf</a>,
         <span data-merite="edition">édition de novembre 2026</span>.
@@ -133,7 +150,7 @@
       <ul class="bilan">
         <li><strong>2</strong><span>deuxièmes places en Grand Prix, à La Prée La Rochelle et aux Tumulus</span></li>
         <li><strong>2e division</strong><span>la montée en 2e division nationale avec l'équipe du Golf de La Prée La Rochelle</span></li>
-        <li><strong>+622</strong><span>places gagnées au Mérite National Amateur</span></li>
+        <li><strong>+627</strong><span>places gagnées au Mérite National Amateur</span></li>
       </ul>
       <figure class="trajectory traj-results" aria-labelledby="traj-cap">
         <svg id="traj" viewBox="0 0 800 360" role="img" aria-label="Évolution du classement au Mérite National Amateur"></svg>
@@ -141,10 +158,15 @@
           Source : <a href="https://pages.ffgolf.org/merite/amateurs/messieurs" rel="noopener" target="_blank">ffgolf, Mérite National Amateur</a>
         </figcaption>
       </figure>
-      <div class="next">
-        <h3>Et 2027 ?</h3>
-        <p>Mon programme de la saison 2027 est en cours de réflexion. Il sera publié ici dès qu'il sera arrêté.</p>
-      </div>
+    </section>
+
+    <!-- SAISON 2027 (rendez-vous : data/saison-2027.json) -->
+    <section id="saison-2027" class="section" aria-labelledby="saison-title">
+      <h2 id="saison-title">Ma saison 2027</h2>
+      <p class="objectif"><strong>Top 150</strong><span>mon objectif au Mérite National Amateur</span></p>
+      <h3>Mon calendrier</h3>
+      <p class="section-lede" id="saison-intro"></p>
+      <ul class="calendar" id="saison-list"></ul>
     </section>
 
     <!-- ÉQUIPE -->
