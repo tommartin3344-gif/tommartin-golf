@@ -1,6 +1,26 @@
 {
-  "intro": "",
+  "intro": "Mon programme 2027 : 17 Grands Prix et 2 championnats par équipes avec La Prée La Rochelle. Il peut encore évoluer selon les inscriptions.",
   "vide": "Mon programme est en cours de réflexion. Il sera publié ici dès qu'il sera arrêté.",
-  "items": [],
+  "items": [
+    {"date": "6-7 mars", "nom": "Grand Prix de Casteljaloux", "niveau": "Grand Prix"},
+    {"date": "20-21 mars", "nom": "Grand Prix Fort Boyard, Rochefort Océan", "niveau": "Grand Prix"},
+    {"date": "10-11 avril", "nom": "Grand Prix du Grand Saint-Émilionnais", "niveau": "Grand Prix"},
+    {"date": "17-18 avril", "nom": "Grand Prix d'Arcachon", "niveau": "Grand Prix"},
+    {"date": "23-25 avril", "nom": "Championnat régional par équipes, 1re division, Rochefort Océan", "niveau": "Équipes"},
+    {"date": "15-16 mai", "nom": "Grand Prix de Périgueux", "niveau": "Grand Prix"},
+    {"date": "27-30 mai", "nom": "Championnat de France par équipes, 2e division, Caen la Mer", "niveau": "Équipes"},
+    {"date": "12-13 juin", "nom": "Grand Prix de Gujan-Mestras", "niveau": "Grand Prix"},
+    {"date": "26-27 juin", "nom": "Grand Prix de Téoula, Toulouse", "niveau": "Grand Prix"},
+    {"date": "3-4 juillet", "nom": "Grand Prix de Royan", "niveau": "Grand Prix"},
+    {"date": "15-18 juillet", "nom": "Grand Prix des Landes, Hossegor", "niveau": "Grand Prix Élite"},
+    {"date": "7-8 août", "nom": "Grand Prix de Cognac", "niveau": "Grand Prix"},
+    {"date": "20-22 août", "nom": "Grand Prix du Médoc", "niveau": "Grand Prix"},
+    {"date": "4-5 septembre", "nom": "Grand Prix du Bordelais", "niveau": "Grand Prix"},
+    {"date": "11-12 septembre", "nom": "Grand Prix de Lacanau", "niveau": "Grand Prix"},
+    {"date": "18-19 septembre", "nom": "Grand Prix de Touraine", "niveau": "Grand Prix"},
+    {"date": "25-26 septembre", "nom": "Grand Prix de La Prée La Rochelle", "niveau": "Grand Prix"},
+    {"date": "16-17 octobre", "nom": "Grand Prix du Château d'Allot", "niveau": "Grand Prix"},
+    {"date": "29-31 octobre", "nom": "Grand Prix d'Albret", "niveau": "Grand Prix"}
+  ],
   "aide": "Pour ajouter une compétition : copier une ligne dans items, ex. { \"date\": \"6-7 mars\", \"nom\": \"Grand Prix de Casteljaloux\", \"niveau\": \"Grand Prix\" }. Les lignes sans nom sont ignorées."
 }
