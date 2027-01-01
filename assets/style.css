@@ -157,12 +157,12 @@ p{margin:0 0 1em}
 
 /* Calendrier */
 .calendar{list-style:none;margin:1.5rem 0 0;padding:0;border-top:2px solid var(--nuit);max-width:860px}
-.calendar li{display:grid;grid-template-columns:9rem 1fr auto;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--trait);align-items:baseline}
+.calendar li{display:grid;grid-template-columns:9rem 48px 1fr auto;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--trait);align-items:center}
 .calendar .when{font-family:var(--f-titre);font-weight:700}
 .calendar .what{font-weight:600}
 .calendar .kind{font-family:var(--f-titre);font-size:.85rem;color:var(--texte-2)}
 .calendar .empty{grid-column:1/-1;color:var(--texte-2)}
-@media (max-width:560px){.calendar li{grid-template-columns:1fr}}
+@media (max-width:560px){.calendar li{grid-template-columns:48px 1fr}.calendar .golf-badge{grid-column:1;grid-row:1/span 3}.calendar .when,.calendar .what,.calendar .kind{grid-column:2}}
 
 /* Équipe */
 .team{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
@@ -239,7 +239,7 @@ p{margin:0 0 1em}
 .objectif{margin:1.75rem 0 2.5rem;border-top:3px solid var(--nuit);padding-top:1rem}
 .objectif strong{display:block;font-family:var(--f-titre);font-size:var(--t-5);font-weight:800;font-stretch:112%;line-height:1;color:var(--nuit)}
 .objectif span{display:block;margin-top:.6rem;color:var(--texte-2)}
-@media (max-width:560px){.calendar li{gap:.2rem}}
+@media (max-width:560px){.calendar li{gap:.2rem 1rem}}
 .trajectory figcaption a{color:inherit;text-decoration-color:var(--orange,#f07a22)}
 
 /* Photo en haut de page, courbe dans les résultats */

@@ -7,7 +7,7 @@
       "nom": "Golf Bluegreen Rochefort Océan",
       "ville": "Saint-Laurent-de-la-Prée",
       "sigle": "RO",
-      "logo": "assets/img/golfs/rochefort.webp"
+      "logo": "assets/img/golfs/rochefort-2.webp"
     },
     {
       "id": "la-pree",
@@ -47,7 +47,7 @@
       "nom": "Golf du Cognac",
       "ville": "Saint-Brice",
       "sigle": "CO",
-      "logo": "assets/img/golfs/cognac.webp"
+      "logo": "assets/img/golfs/cognac-2.webp"
     },
     {
       "id": "tumulus",
@@ -208,6 +208,62 @@
       "ville": "Monestier",
       "sigle": "LV",
       "logo": null
+    },
+    {
+      "id": "saint-emilion",
+      "motif": "[ÉE]milion",
+      "nom": "Grand Saint-Émilionnais Golf Club",
+      "ville": "Gardegan-et-Tourtirac",
+      "sigle": "SE",
+      "logo": "assets/img/golfs/saint-emilion.webp"
+    },
+    {
+      "id": "caen",
+      "motif": "Caen",
+      "nom": "Golf de Caen la Mer",
+      "ville": "Biéville-Beuville",
+      "sigle": "CM",
+      "logo": "assets/img/golfs/caen.webp"
+    },
+    {
+      "id": "teoula",
+      "motif": "T[ée]oula",
+      "nom": "UGOLF Toulouse Téoula",
+      "ville": "Plaisance-du-Touch",
+      "sigle": "TE",
+      "logo": "assets/img/golfs/teoula.webp"
+    },
+    {
+      "id": "hossegor",
+      "motif": "Hossegor",
+      "nom": "Golf Club d'Hossegor",
+      "ville": "Hossegor",
+      "sigle": "GH",
+      "logo": "assets/img/golfs/hossegor.webp"
+    },
+    {
+      "id": "medoc",
+      "motif": "M[ée]doc",
+      "nom": "Cabot Bordeaux",
+      "ville": "Le Pian-Médoc",
+      "sigle": "CB",
+      "logo": "assets/img/golfs/medoc.webp"
+    },
+    {
+      "id": "bordelais",
+      "motif": "du Bordelais",
+      "nom": "Golf Bordelais",
+      "ville": "Bordeaux",
+      "sigle": "GB",
+      "logo": "assets/img/golfs/bordelais.webp"
+    },
+    {
+      "id": "allot",
+      "motif": "d'Allot",
+      "nom": "Golf du Château d'Allot",
+      "ville": "Boé",
+      "sigle": "GA",
+      "logo": "assets/img/golfs/allot.webp"
     }
   ]
 }

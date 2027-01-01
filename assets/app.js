@@ -233,9 +233,11 @@
   }
 
   // ---------- Saison 2027 ----------
-  fetch("data/saison-2027.json", { cache: "no-cache" })
-    .then((r) => r.json())
-    .then((s) => {
+  Promise.all([
+    fetch("data/saison-2027.json", { cache: "no-cache" }).then((r) => r.json()),
+    fetch("data/golfs.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => ({ golfs: [] })),
+  ])
+    .then(([s, g]) => {
       const ul = $("#saison-list");
       if (!ul) return;
       $("#saison-intro").textContent = s.intro || "";
@@ -243,7 +245,7 @@
       const items = (s.items || []).filter((i) => i.nom);
       items.forEach((i) => {
         const li = document.createElement("li");
-        li.append(span("when", i.date), span("what", i.nom), span("kind", i.niveau));
+        li.append(span("when", i.date), golfBadge(golfFor(i.nom, g.golfs || []), i.nom), span("what", i.nom), span("kind", i.niveau));
         ul.append(li);
       });
       if (!items.length) {
